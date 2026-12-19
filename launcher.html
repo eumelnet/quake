@@ -1,0 +1,32 @@
+<style>
+body{margin:0;background:#100e0c;color:#f4e6cf;font:16px/1.55 system-ui,sans-serif}
+#progress{min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 25%,#50291c,transparent 65%)}
+#progress form{width:min(88vw,450px);display:grid;gap:14px;padding:26px 0}
+#progress h1{margin:0;text-align:center;letter-spacing:.18em;font:bold clamp(44px,10vw,78px) Georgia,serif;color:#eab475;text-shadow:0 4px #48230f}
+#progress small{text-align:center;font:13px monospace;color:#cdb298;letter-spacing:.16em}
+#progress button,#progress select{font:inherit;width:100%;padding:12px;color:inherit;background:#231e19;border:1px solid #79553a;cursor:pointer}
+#progress button{background:#963f20;font-weight:bold}#progress button:hover{background:#b55029}#progress button:disabled{opacity:.5}
+#progress output,#progress p{font-size:14px;color:#dfc8ad;margin:0}#progress input{max-width:100%}#progress input[type=file]{display:block;margin-top:10px}
+</style>
+<main id="progress" lang="de">
+  <form>
+    <small>REGISTERED EDITION · 1996</small>
+    <h1>QUAKE</h1>
+    <select id="level" aria-label="Einstieg">
+      <option value="start">Start · Halle der Portale</option>
+      <option value="e1m1">Episode 1 · Dimension of the Doomed</option>
+      <option value="e2m1">Episode 2 · The Realm of Black Magic</option>
+      <option value="e3m1">Episode 3 · The Netherworld</option>
+      <option value="e4m1">Episode 4 · The Elder World</option>
+    </select>
+    <select id="skill" aria-label="Schwierigkeit beim Direkteinstieg">
+      <option value="0">Easy</option><option value="1" selected>Normal</option>
+      <option value="2">Hard</option><option value="3">Nightmare</option>
+    </select>
+    <label id="manual" hidden>Beide Dateien gemeinsam auswählen: PAK0.PAK und PAK1.PAK<input type="file" accept=".pak" multiple></label>
+    <output>Spieldaten werden gesucht …</output>
+    <label><input type="checkbox" id="full"> Vollbild</label>
+    <button disabled>Spiel starten</button>
+    <p>Ins Spiel klicken, um die Maus zu aktivieren. WASD: bewegen · Maus: zielen und schießen · Leertaste: springen · 1–8: Waffen · Esc: Menü · F2/F3: speichern/laden</p>
+  </form>
+</main>

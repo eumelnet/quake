@@ -1,0 +1,5 @@
+id1/
+dist/
+__pycache__/
+*.[Pp][Aa][Kk]
+Q101_INT.*
