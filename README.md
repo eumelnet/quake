@@ -45,14 +45,18 @@ Der Python-Server und der Container können nicht gleichzeitig denselben Port be
 
 Der [Workflow](.github/workflows/docker.yml) baut bei Pull Requests und manuellen Starts und veröffentlicht bei Pushes auf `main` und `v*`-Tags unter `ghcr.io/<owner>/<repository>`. Die PAK-Dateien sind vom Build ausgeschlossen.
 
-Das [Manifest](k8s/deployment.yaml) erwartet `ghcr.io/eumelnet/quake:latest`, Namespace `spiele`, StorageClass `local-path`, Nginx-Ingress, OAuth und den ClusterIssuer `letsencrypt`. Nach Veröffentlichung des Images und Einrichtung von DNS für `quake.b.eumel.de`:
+## Kubernetes mit Helm
 
-```bash
-kubectl apply -f k8s/deployment.yaml
+**Zusätzlich zum Image erforderlich:** `pak0.pak` und `pak1.pak`. Für den automatischen Start auf `https://quake.b.eumel.de` liest ein Init-Container die Originaldaten aus dem privaten Repository [spiele-data](https://github.com/eumelnet/spiele-data). Er prüft SHA-256, ergänzt fehlende Dateien im PVC `quake-data` und bricht bei abweichenden Dateien ab. Der Webserver hat nur Lesezugriff auf die Daten.
+
+Im Checkout von `spiele-data` einmal pro Cluster [Namespace und Secret einrichten](https://github.com/eumelnet/spiele-data#neuer-cluster). Dann im selben Checkout:
+
+```sh
+sh deploy.sh quake
 kubectl -n spiele rollout status deployment/quake-web
 ```
 
-Für automatisches Laden `pak0.pak` und `pak1.pak` direkt ins Stammverzeichnis des PVC `quake-data` kopieren. Das Deployment mountet ihn schreibgeschützt. Bei leerem PVC die Dateien im Browser auswählen.
+Das Skript verwendet `webapp` 0.2.0 mit `common.yaml` und `helm/quake.yaml`. Es setzt `local-path`, nginx-Ingress, OAuth und den ClusterIssuer `letsencrypt` voraus. Das [bisherige Manifest](k8s/deployment.yaml) bleibt als Alternative für manuell befüllte PVCs. Nicht parallel zum Helm-Release anwenden.
 
 ## Lizenz
 
